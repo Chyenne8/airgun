@@ -8,6 +8,7 @@ from widgetastic_patternfly5 import (
     ChipGroup as PF5ChipGroup,
     DescriptionList as PF5DescriptionList,
     Radio as PF5Radio,
+    Select as PF5Select,
 )
 from widgetastic_patternfly5.charts.donut_chart import (
     DonutCircle as PF5DonutCircle,
@@ -103,7 +104,9 @@ class JobInvocationCreateView(BaseLoggedInView):
         package_action = PF5OUIASelect('action')
         package = TextInput(id='package')
 
-        action = PF5OUIASelect('action')
+        # Use PF5Select with custom locator to support both traditional and containerized Satellite
+        # Containerized uses PF5/Select instead of PFS/Select, breaking the OUIA component-type contains() check
+        action = PF5Select(locator="//*[@data-ouia-component-id='action']")
         service = TextInput(id='service')
 
         module_action = PF5OUIASelect('action')
