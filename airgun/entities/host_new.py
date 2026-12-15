@@ -112,6 +112,9 @@ class NewHostEntity(HostEntity):
         else:
             job_input = {'target_hosts_and_inputs.action': f'{job_name}'}
         view = JobInvocationCreateView(self.browser)
+        # Wait for the Job Invocation form to load completely before filling
+        view.wait_displayed()
+        self.browser.plugin.ensure_page_safe()
         view.fill(job_input)
         view.submit.click()
 
